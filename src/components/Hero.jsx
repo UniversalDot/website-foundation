@@ -58,7 +58,7 @@ const Hero = () => {
               onClick={() => handleScroll("about")}
               className="text-sm font-medium text-apple-secondary transition-opacity hover:opacity-70"
             >
-              Discover our approach →
+              Our approach →
             </button>
           </motion.div>
         </div>

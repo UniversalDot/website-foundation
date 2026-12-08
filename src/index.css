@@ -96,7 +96,7 @@
   }
 
   .intro-circle {
-    filter: grayscale(1) brightness(1.8) contrast(1.15);
+    filter: grayscale(1) brightness(1.8) contrast(1.15) url(#intro-circle-tint);
   }
 
   .perspective {

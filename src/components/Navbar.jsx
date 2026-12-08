@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 const NAV_LINKS = [
@@ -6,10 +7,12 @@ const NAV_LINKS = [
   // { id: "experience", label: "Experience" },
   // { id: "blog", label: "Blog" },
   { id: "projects", label: "Projects" },
+  { id: "pricing", label: "Pricing" },
   { id: "contact", label: "Contact" },
 ];
 
 const Navbar = () => {
+  const { pathname, hash, key } = useLocation();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -18,10 +21,13 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleScroll = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  useEffect(() => {
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash, key]);
 
   return (
     <nav
@@ -31,23 +37,24 @@ const Navbar = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-12">
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      <div className="mx-auto flex max-w-6xl items-center flex-wrap justify-between gap-y-3 px-6 py-4 md:px-12">
+        <Link
+          to="/"
           className="text-sm font-semibold tracking-tight text-apple-text transition-opacity hover:opacity-70"
         >
           UNIVERSALDOT
-        </button>
+        </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="order-last flex w-full items-center justify-between md:order-none md:w-auto md:gap-8">
           {NAV_LINKS.map(({ id, label }) => (
-            <button
+            <Link
               key={id}
-              onClick={() => handleScroll(id)}
-              className="text-xs font-medium text-apple-muted transition-colors hover:text-apple-text"
+              to={id === "pricing" ? "/pricing" : "/#" + id}
+              aria-current={id === "pricing" && pathname === "/pricing" ? "page" : undefined}
+              className="text-xs font-medium aria-[current=page]:text-white text-apple-muted transition-colors hover:text-apple-text"
             >
               {label}
-            </button>
+            </Link>
           ))}
         </div>
 

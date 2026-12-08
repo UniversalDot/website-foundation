@@ -42,6 +42,14 @@ const Parl = () => {
 
   return (
     <>
+    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="intro-circle-tint" colorInterpolationFilters="sRGB">
+          <feFlood className="[flood-color:theme(colors.apple.secondary)]" />
+          <feComposite in2="SourceGraphic" operator="arithmetic" k1="1" />
+        </filter>
+      </defs>
+    </svg>
     <div className='relative'>
         <div ref={bg1} className='bg z-[-1]'></div>
             <div ref={img_container} className="img-container perspective flex items-center justify-center h-screen w-screen">
